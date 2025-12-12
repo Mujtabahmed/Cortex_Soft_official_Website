@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - Meet Our Team | CortexSoft</title>
+    <meta name="description" content="Learn about CortexSoft's mission, vision, and the talented team behind Pakistan's leading AI & machine learning solutions company.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, #1a1a1a 0%, #2d2d2d 25%, #3a3a3a 50%, #2d2d2d 75%, #1a1a1a 100%);
+            background-attachment: fixed;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.98) 0%, rgba(45, 45, 45, 0.98) 100%);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(200, 200, 200, 0.15);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header.scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.99) 0%, rgba(45, 45, 45, 0.99) 100%);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+        }
+
+        .logo img {
+            height: 50px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #888;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        /* Page Hero Banner */
+        .page-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 150px 5% 80px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(45, 45, 45, 0.9) 50%, rgba(26, 26, 26, 0.95) 100%);
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.15), transparent);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .page-hero::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(79, 172, 254, 0.1), transparent);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            animation: float 15s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        .page-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .page-hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #ccc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .page-hero p {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            font-size: 1rem;
+        }
+
+        .breadcrumb a {
+            color: #38b6ff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: #5ce1e6;
+        }
+
+        .breadcrumb span {
+            color: #888;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        .about-content h2 span {
+            background: linear-gradient(135deg, #38b6ff 0%, #5ce1e6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #b0b0b0;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: linear-gradient(145deg, rgba(50, 50, 50, 0.8), rgba(30, 30, 30, 0.8));
+            border-radius: 20px;
+            border: 1px solid rgba(150, 150, 150, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            border-color: rgba(56, 182, 255, 0.5);
+            box-shadow: 0 15px 40px rgba(56, 182, 255, 0.15);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #38b6ff 0%, #5ce1e6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #888;
+            margin-top: 0.5rem;
+        }
+
+        .about-image {
+            position: relative;
+            animation: heroFloat 6s infinite ease-in-out;
+            overflow: hidden;
+            border-radius: 25px;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 25px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            filter: drop-shadow(0 20px 40px rgba(56, 182, 255, 0.2));
+            transition: all 0.4s ease;
+            display: block;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.02);
+            filter: drop-shadow(0 25px 50px rgba(56, 182, 255, 0.35));
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            width: calc(100% + 40px);
+            height: calc(100% + 40px);
+            border: 3px solid rgba(56, 182, 255, 0.4);
+            border-radius: 25px;
+            top: -20px;
+            left: -20px;
+            z-index: 2;
+            animation: borderPulse 3s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes borderPulse {
+            0%, 100% { 
+                border-color: rgba(56, 182, 255, 0.4);
+                box-shadow: 0 0 20px rgba(56, 182, 255, 0.1);
+            }
+            50% { 
+                border-color: rgba(92, 225, 230, 0.6);
+                box-shadow: 0 0 40px rgba(92, 225, 230, 0.2);
+            }
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(56, 182, 255, 0.3), transparent);
+            border-radius: 50%;
+            top: 10px;
+            right: 10px;
+            animation: glowOrbit 8s infinite linear;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes glowOrbit {
+            0% { transform: rotate(0deg) translateX(20px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(20px) rotate(-360deg); }
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        .shape-1 {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(56, 182, 255, 0.3), rgba(92, 225, 230, 0.2));
+            top: 10px;
+            left: 10px;
+            animation: floatShape 7s infinite ease-in-out;
+        }
+
+        .shape-2 {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.2));
+            bottom: 30px;
+            right: 15px;
+            animation: floatShape 5s infinite ease-in-out reverse;
+        }
+
+        .shape-3 {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, rgba(56, 182, 255, 0.4), transparent);
+            bottom: 20px;
+            left: 30%;
+            animation: floatShape 6s infinite ease-in-out 1s;
+        }
+
+        @keyframes floatShape {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.1); }
+        }
+
+        /* Mission & Vision Section */
+        .mission-vision {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.9) 0%, rgba(20, 20, 20, 0.95) 100%);
+        }
+
+        .mv-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .mv-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .mv-header h2 {
+            font-size: 2.8rem;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .mv-header p {
+            color: #888;
+            font-size: 1.2rem;
+        }
+
+        .mv-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+
+        .mv-card {
+            background: linear-gradient(145deg, rgba(50, 50, 50, 0.95), rgba(25, 25, 25, 0.95));
+            border-radius: 25px;
+            padding: 3rem;
+            border: 1px solid rgba(150, 150, 150, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mv-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #38b6ff, #5ce1e6, #667eea);
+        }
+
+        .mv-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            border-color: rgba(56, 182, 255, 0.3);
+        }
+
+        .mv-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(56, 182, 255, 0.2), rgba(92, 225, 230, 0.2));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .mv-icon i {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #38b6ff, #5ce1e6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .mv-card h3 {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .mv-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #a0a0a0;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .team-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .team-header h2 {
+            font-size: 2.8rem;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .team-header h2 span {
+            background: linear-gradient(135deg, #38b6ff 0%, #5ce1e6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .team-header p {
+            color: #888;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            justify-items: center;
+        }
+
+        .team-card {
+            background: linear-gradient(145deg, rgba(50, 50, 50, 0.95), rgba(25, 25, 25, 0.95));
+            border-radius: 25px;
+            padding: 3rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(150, 150, 150, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            max-width: 380px;
+            width: 100%;
+        }
+
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(56, 182, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .team-card:hover::before {
+            left: 100%;
+        }
+
+        .team-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(56, 182, 255, 0.15);
+            border-color: rgba(56, 182, 255, 0.4);
+        }
+
+        .team-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid transparent;
+            background: linear-gradient(145deg, #38b6ff, #5ce1e6);
+            padding: 4px;
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.4s ease;
+        }
+
+        .team-card:hover .team-image img {
+            transform: scale(1.1);
+        }
+
+        .team-card h3 {
+            font-size: 1.6rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-role {
+            font-size: 1rem;
+            background: linear-gradient(135deg, #38b6ff 0%, #5ce1e6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .team-bio {
+            font-size: 0.95rem;
+            color: #888;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .team-social a {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(145deg, rgba(60, 60, 60, 0.8), rgba(40, 40, 40, 0.8));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(150, 150, 150, 0.2);
+        }
+
+        .team-social a:hover {
+            background: linear-gradient(135deg, #38b6ff, #5ce1e6);
+            color: #fff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(56, 182, 255, 0.3);
+        }
+
+        /* Values Section */
+        .values-section {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.9) 0%, rgba(20, 20, 20, 0.95) 100%);
+        }
+
+        .values-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .values-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .values-header h2 {
+            font-size: 2.8rem;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: linear-gradient(145deg, rgba(50, 50, 50, 0.8), rgba(30, 30, 30, 0.8));
+            border-radius: 20px;
+            border: 1px solid rgba(150, 150, 150, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(56, 182, 255, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(56, 182, 255, 0.15), rgba(102, 126, 234, 0.15));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover .value-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .value-icon i {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #38b6ff, #5ce1e6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .value-card h4 {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .value-card p {
+            font-size: 0.95rem;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(56, 182, 255, 0.1), transparent);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.8rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            color: #888;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, #38b6ff 0%, #5ce1e6 100%);
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(56, 182, 255, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(56, 182, 255, 0.5);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            padding: 60px 5% 30px;
+            border-top: 1px solid rgba(150, 150, 150, 0.2);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-section h5 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section p {
+            color: #888;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section ul li a {
+            color: #888;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #38b6ff;
+        }
+
+        .footer-section ul li i {
+            color: #38b6ff;
+            margin-right: 0.5rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            background: rgba(60, 60, 60, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: linear-gradient(135deg, #38b6ff, #5ce1e6);
+            color: #fff;
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(150, 150, 150, 0.1);
+        }
+
+        .footer-bottom p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .mv-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .page-hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content h2,
+            .team-header h2,
+            .mv-header h2,
+            .values-header h2,
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <img src="./assets/images/logo.png" alt="CortexSoft Logo" />
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="aboutus.html" class="active">About Us</a></li>
+                <li><a href="blogs.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Hero
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <h1>About CortexSoft</h1>
+            <p>We are a passionate team of AI innovators and software engineers dedicated to transforming businesses through cutting-edge artificial intelligence and machine learning solutions.</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span>About Us</span>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="about-grid">
+            <div class="about-content">
+                <h2>Who <span>We Are</span></h2>
+                <p>Founded in 2022, CortexSoft has emerged as Pakistan's leading AI and machine learning company. We specialize in developing innovative solutions that help businesses leverage the power of artificial intelligence to optimize operations, enhance customer experiences, and drive growth.</p>
+                <p>Our team consists of highly skilled data scientists, machine learning engineers, and software developers who are passionate about pushing the boundaries of technology. We believe in creating solutions that not only meet today's challenges but also anticipate tomorrow's opportunities.</p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">25+</div>
+                        <div class="stat-label">Projects Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Happy Clients</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <div class="floating-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                </div>
+                <img src="./assets/images/compressed_image_under_1mb (1).jpg" alt="CortexSoft AI Innovation" />
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="mission-vision">
+        <div class="mv-container">
+            <div class="mv-header">
+                <h2>Our Mission & Vision</h2>
+                <p>Driving innovation through artificial intelligence</p>
+            </div>
+            <div class="mv-cards">
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>To democratize AI technology by providing accessible, innovative, and scalable solutions that empower businesses of all sizes to harness the transformative power of artificial intelligence. We strive to bridge the gap between cutting-edge AI research and practical business applications.</p>
+                </div>
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>To become the most trusted AI solutions provider in South Asia, known for our commitment to excellence, innovation, and client success. We envision a future where every business can leverage AI to unlock their full potential and achieve unprecedented growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="team-header">
+            <h2>Meet Our <span>Team</span></h2>
+            <p>The brilliant minds behind CortexSoft's innovative AI solutions</p>
+        </div>
+        <div class="team-grid">
+                        <div class="team-card">
+                <div class="team-image">
+                    <img src="./assets/images/Shahzaib_Ali.jpg" alt="Shahzaib Ali - AI Developer" />
+                </div>
+                <h3>Shahzaib Ali</h3>
+                <div class="team-role">AI Engineer</div>
+                <p class="team-bio">Passionate AI developer specializing in building intelligent applications and deploying machine learning models. Transforms innovative ideas into robust, scalable AI solutions. Have experience in n8n.</p>
+                <div class="team-social">
+                    <a href="https://www.linkedin.com/in/shahzaib-ali-khan-64511224b/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://github.com/ShahzaibAli-1" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <!-- <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a> -->
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="./assets/images/Saifullah_Image.jpeg" alt="Saifullah - AI Engineer" />
+                </div>
+                <h3>Saifullah</h3>
+                <div class="team-role">AI Engineer</div>
+                <p class="team-bio">Expert in machine learning algorithms and neural networks. Leads our AI research initiatives and develops cutting-edge solutions for complex business challenges.Have experience in Finetuning and RAG Pipelines.</p>
+                <div class="team-social">
+                    <a href="https://www.linkedin.com/in/saif-ullah-560633312/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://github.com/Maliksaifullah1" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <!-- <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a> -->
+                </div>
+            </div>
+            
+
+
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="./assets/images/Raheem_Adnan.jpeg" alt="Raahim adnan (Marketing Person)" />
+                </div>
+                <h3>Raahim adnan</h3>
+                <div class="team-role">Marketing Person</div>
+                                <p class="team-bio">Results-driven marketing professional with a keen understanding of audience needs and the ability to create compelling, targeted campaigns. Skilled at analyzing market trends, identifying growth opportunities, and developing strategies</p>
+                <div class="team-social">
+                    <a href="https://www.linkedin.com/in/raahim-adnan-a8aa40273?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <!-- <a href="#" aria-label="Instagram"><i class="fa-brands fa-github"></i></a> -->
+                </div>
+            </div>
+
+
+                        <div class="team-card">
+                <div class="team-image">
+                    <img src="./assets/images/Wasiq_rehman.jpeg" alt="Wasiq Rehman (Marketing Person)" />
+                </div>
+                <h3>Wasiq Rehman</h3>
+                <div class="team-role">Android Developer</div>
+                <p class="team-bio">Results-driven mobile developer with a strong understanding of user needs and the ability to build intuitive, high-performance apps. Skilled at optimizing code quality, identifying technical solutions, and delivering robust features.</p>
+                <div class="team-social">
+                    <a href="https://www.linkedin.com/in/wasiqbangash07/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+
+                        <div class="team-card">
+                <div class="team-image">
+                    <img src="./assets/images/Aysha_zamir.jpeg" alt="Ayesha Zameer (Marketing Person)" />
+                </div>
+                <h3>Ayesha Zameer</h3>
+                <div class="team-role">Sales Person</div>
+                 <p class="team-bio">Dynamic sales professional with a strong ability to understand customer needs and deliver tailored solutions. Skilled at analyzing market trends and identifying opportunities to drive revenue growth and strengthen client relationships.</p>
+
+                <div class="team-social">
+                    <a href="https://www.linkedin.com/in/raahim-adnan-a8aa40273?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <!-- <a href="#" aria-label="Instagram"><i class="fa-brands fa-github"></i></a> -->
+                </div>
+
+            </div>
+
+
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="./assets/images/Kashir_Ghani.jpeg" alt="Kashir Ghani (Marketing Person)" />
+                </div>
+                <h3>Kashir Ghani</h3>
+                <div class="team-role">Software Engineer</div>
+                 <p class="team-bio">Detail-oriented software engineer with a solid grasp of user expectations and the expertise to craft efficient, maintainable applications. Adept at evaluating technical challenges, uncovering optimization paths, and implementing thoughtful solutions.</p>
+
+                <div class="team-social">
+                    <a href="https://www.linkedin.com/in/raahim-adnan-a8aa40273?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <!-- <a href="#" aria-label="Instagram"><i class="fa-brands fa-github"></i></a> -->
+                </div>
+
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="values-container">
+            <div class="values-header">
+                <h2>Our Core Values</h2>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h4>Innovation</h4>
+                    <p>We constantly push boundaries and explore new technologies to deliver groundbreaking solutions.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <h4>Integrity</h4>
+                    <p>We maintain the highest ethical standards in all our business practices and client relationships.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h4>Excellence</h4>
+                    <p>We strive for excellence in everything we do, from code quality to customer service.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h4>Collaboration</h4>
+                    <p>We believe in the power of teamwork and collaborative partnerships with our clients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Transform Your Business?</h2>
+            <p>Let's discuss how our AI solutions can help you achieve your business goals and stay ahead of the competition.</p>
+            <a href="contact.html" class="cta-btn">Get in Touch <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <img src="./assets/images/logo.png" alt="CortexSoft Logo" style="height: 50px; margin-bottom: 1rem;" />
+                <p>Pakistan's leading AI and machine learning company since 2018, delivering innovative solutions for digital transformation.</p>
+                <div class="social-icons">
+                    <a href="https://github.com/CortexSoft-Co" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.instagram.com/cortexsoft.co/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/company/cortex-soft-co/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h5>Our Services</h5>
+                <ul>
+                    <li><i class="fa-solid fa-caret-right"></i> <a href="index.html#services">AI Chatbot Development</a></li>
+                    <li><i class="fa-solid fa-caret-right"></i> <a href="index.html#services">Web Development</a></li>
+                    <li><i class="fa-solid fa-caret-right"></i> <a href="index.html#services">Computer Vision</a></li>
+                    <li><i class="fa-solid fa-caret-right"></i> <a href="index.html#services">Machine Learning</a></li>
+                    <li><i class="fa-solid fa-caret-right"></i> <a href="index.html#services">Data Analytics</a></li>
+                    <li><i class="fa-solid fa-caret-right"></i> <a href="index.html#services">Custom Development</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h5>Quick Links</h5>
+                <ul>
+                    <li><i class="fa-solid fa-caret-right"></i> <a href="index.html">Home</a></li>
+                    <li><i class="fa-solid fa-caret-right"></i> <a href="aboutus.html">About Us</a></li>
+                    <li><i class="fa-solid fa-caret-right"></i> <a href="contact.html">Contact Us</a></li>
+                    <li><i class="fa-solid fa-caret-right"></i> <a href="blogs.html">Projects</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h5>Contact Information</h5>
+                <p><strong>Email:</strong> <a href="mailto:cortexsoftofficial@gmail.com" style="color: #888;">cortexsoftofficial@gmail.com</a></p>
+                <p><strong>Phone:</strong> <a href="tel:+923315824134" style="color: #888;">+92 3315824134</a></p>
+                <p><strong>Location:</strong> I-10 Markaz, Islamabad, Pakistan</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright ©2025 CortexSoft Inc. All Rights Reserved. | AI Solutions Pakistan</p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Simple scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.team-card, .mv-card, .value-card, .stat-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
